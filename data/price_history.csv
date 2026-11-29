@@ -1076,6 +1076,7 @@ date,checked_at,supplier,sku,product,currency,price,url,regular_price,discount_p
 2026-11-29,2026-11-29T09:52:10.552260+02:00,АТБ,39533,"Апельсин, кг",UAH,79.90,https://www.atbmarket.com/product/apelsin-vag-1-gat,94.90,15.81,true
 2026-11-29,2026-11-29T09:53:34.697851+02:00,АТБ,40330,"Яблуко Гала, кг",UAH,24.90,https://www.atbmarket.com/product/abluko-gala-1-gat,,0,false
 2026-11-29,2026-11-29T09:53:37.844136+02:00,АТБ,57703,"Хурма Піраміда 1 гат, кг",UAH,99.90,https://www.atbmarket.com/product/hurma-piramida-1-gat,119.95,16.72,true
+2026-11-29,2026-11-29T17:23:52.860451+02:00,АТБ,578,"Ківі, кг",UAH,109.89,https://www.atbmarket.com/product/kivi-vagove-1gat,,0,false
 2026-11-29,2026-11-29T09:53:35.366856+02:00,АТБ,58505,"Яблуко Ред Чіф 1 гат, кг",UAH,24.90,https://www.atbmarket.com/product/abluko-red-cif-1-gat,,0,false
 2026-11-29,2026-11-29T09:53:36.862162+02:00,АТБ,73789,"Ківі у кошику 2 гат., шт",UAH,98.90,https://www.atbmarket.com/product/kivi-u-kosiku-2-gat?query=%D0%BA%D1%96%D0%B2%D1%96,,0,false
 2026-11-29,2026-11-29T09:53:39.945245+02:00,АТБ,95731,"Клементин 1 гат, кг",UAH,84.95,https://www.atbmarket.com/product/klementin-1-gat,99.95,15.01,true
