@@ -1096,3 +1096,33 @@ date,checked_at,supplier,sku,product,currency,price,url,regular_price,discount_p
 2026-11-29,2026-11-29T09:53:16.029578+02:00,Фора,593870,"Яблуко Ред Чіф, кг",UAH,19.90,https://fora.ua/product/yabluko-red-chif-593870,,0,false
 2026-11-29,2026-11-29T09:52:32.619068+02:00,Фора,837324,"Помело, кг",UAH,69.90,https://fora.ua/product/pomelo-837324,109.90,36.40,true
 2026-11-29,2026-11-29T09:52:51.220910+02:00,Фора,837334,"Хурма Шарон, кг",UAH,109.90,https://fora.ua/product/khurma-sharon-837334,149.90,26.68,true
+2026-11-30,2026-11-30T09:53:50.846088+02:00,АТБ,1077,"Мандарини, кг",UAH,82.95,https://www.atbmarket.com/product/mandarini-1gat,,0,false
+2026-11-30,2026-11-30T09:53:52.500011+02:00,АТБ,14990,"Помело, кг",UAH,99.90,https://www.atbmarket.com/product/pomelo-1-gat,,0,false
+2026-11-30,2026-11-30T09:54:00.287930+02:00,АТБ,155547,"Лимон Майер 1 гат, кг",UAH,82.95,https://www.atbmarket.com/product/limon-majer-1-gat,,0,false
+2026-11-30,2026-11-30T09:52:31.673037+02:00,АТБ,15844,"Лимон, кг",UAH,82.95,https://www.atbmarket.com/product/limon-1-gat,,0,false
+2026-11-30,2026-11-30T09:53:55.405452+02:00,АТБ,28499,"Яблуко Голден, кг",UAH,24.90,https://www.atbmarket.com/product/abluko-golden-1-gat,,0,false
+2026-11-30,2026-11-30T09:52:33.019994+02:00,АТБ,29,"Банан, кг",UAH,79.90,https://www.atbmarket.com/product/banan-1-gat,,0,false
+2026-11-30,2026-11-30T09:54:00.895100+02:00,АТБ,30137,"Свiтi, кг",UAH,139.95,https://www.atbmarket.com/product/sviti-1-gat,,0,false
+2026-11-30,2026-11-30T09:53:53.298808+02:00,АТБ,352,"Гранат, кг",UAH,119.80,https://www.atbmarket.com/product/granat-1gat,,0,false
+2026-11-30,2026-11-30T09:53:51.641389+02:00,АТБ,353,"Грейпфрут, кг",UAH,84.80,https://www.atbmarket.com/product/grejpfrut-1gat,,0,false
+2026-11-30,2026-11-30T09:52:32.349692+02:00,АТБ,39533,"Апельсин, кг",UAH,79.90,https://www.atbmarket.com/product/apelsin-vag-1-gat,94.90,15.81,true
+2026-11-30,2026-11-30T09:53:56.078565+02:00,АТБ,40330,"Яблуко Гала, кг",UAH,24.90,https://www.atbmarket.com/product/abluko-gala-1-gat,,0,false
+2026-11-30,2026-11-30T09:53:59.483007+02:00,АТБ,57703,"Хурма Піраміда 1 гат, кг",UAH,99.90,https://www.atbmarket.com/product/hurma-piramida-1-gat,119.95,16.72,true
+2026-11-30,2026-11-30T09:53:54.706940+02:00,АТБ,578,"Ківі, кг",UAH,109.89,https://www.atbmarket.com/product/kivi-vagove-1gat,,0,false
+2026-11-30,2026-11-30T09:53:56.819783+02:00,АТБ,58505,"Яблуко Ред Чіф 1 гат, кг",UAH,24.90,https://www.atbmarket.com/product/abluko-red-cif-1-gat,,0,false
+2026-11-30,2026-11-30T09:54:01.587078+02:00,АТБ,95731,"Клементин 1 гат, кг",UAH,94.95,https://www.atbmarket.com/product/klementin-1-gat,,0,false
+2026-11-30,2026-11-30T09:53:31.366776+02:00,Фора,142571,"Яблуко Гала, кг",UAH,19.90,https://fora.ua/product/yabluko-gala-142571,24.90,20.08,true
+2026-11-30,2026-11-30T09:53:06.558263+02:00,Фора,24,"Гранат, кг",UAH,159.90,https://fora.ua/product/granat-24,,0,false
+2026-11-30,2026-11-30T09:52:12.075083+02:00,Фора,32485,"Банан, кг",UAH,79.80,https://fora.ua/product/banan-32485,,0,false
+2026-11-30,2026-11-30T09:53:49.957626+02:00,Фора,32507,"Ківі кошик, шт",UAH,99.90,https://fora.ua/product/kivi-koshyk-32507,,0,false
+2026-11-30,2026-11-30T09:52:05.875296+02:00,Фора,32546,"Апельсин, кг",UAH,79.90,https://fora.ua/product/apelsyn-32546,94.90,15.81,true
+2026-11-30,2026-11-30T09:52:18.285393+02:00,Фора,32547,"Огірок, кг",UAH,159.00,https://fora.ua/product/ogirok-32547,,0,false
+2026-11-30,2026-11-30T09:52:47.952240+02:00,Фора,32549,"Грейпфрут, кг",UAH,69.90,https://fora.ua/product/greipfrut-32549,,0,false
+2026-11-30,2026-11-30T09:51:59.643960+02:00,Фора,32550,"Лимон, кг",UAH,84.90,https://fora.ua/product/lymon-32550,,0,false
+2026-11-30,2026-11-30T09:52:41.746910+02:00,Фора,32551,"Мандарин, кг",UAH,74.90,https://fora.ua/product/mandaryn-32551,84.90,11.78,true
+2026-11-30,2026-11-30T09:52:24.480861+02:00,Фора,32887,"Перець червоний, кг",UAH,189.00,https://fora.ua/product/perets-chervonyi-32887,,0,false
+2026-11-30,2026-11-30T09:54:14.095282+02:00,Фора,35964,"Світі, кг",UAH,118.90,https://fora.ua/product/sviti-35964,139.90,15.01,true
+2026-11-30,2026-11-30T09:53:25.155925+02:00,Фора,58480,"Яблуко Голден, кг",UAH,29.90,https://fora.ua/product/yabluko-golden-58480,39.90,25.06,true
+2026-11-30,2026-11-30T09:53:37.564679+02:00,Фора,593870,"Яблуко Ред Чіф, кг",UAH,19.90,https://fora.ua/product/yabluko-red-chif-593870,,0,false
+2026-11-30,2026-11-30T09:52:54.153421+02:00,Фора,837324,"Помело, кг",UAH,99.90,https://fora.ua/product/pomelo-837324,,0,false
+2026-11-30,2026-11-30T09:53:12.754557+02:00,Фора,837334,"Хурма Шарон, кг",UAH,119.90,https://fora.ua/product/khurma-sharon-837334,,0,false
