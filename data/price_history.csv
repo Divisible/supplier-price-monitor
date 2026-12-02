@@ -1238,6 +1238,7 @@ date,checked_at,supplier,sku,product,currency,price,url,regular_price,discount_p
 2026-12-02,2026-12-02T09:54:41.959944+02:00,Варус,2641677,"Мандарин Клементин, ваговий, кг",UAH,99.90,https://varus.ua/mandarin-klementin-vesovoj,,0,false
 2026-12-02,2026-12-02T09:52:38.627752+02:00,Варус,2649124,Лимон Інтердонато ваговий,UAH,74.90,https://varus.ua/limon-biberciler-interdonato-vagovij,84.9,11.78,true
 2026-12-02,2026-12-02T09:54:48.277767+02:00,Фора,1009377,"Хурма Джиро, кг",UAH,99.90,https://fora.ua/product/khurma-dzhyro-1009377,,0,false
+2026-12-02,2026-12-02T17:25:27.127354+02:00,Фора,134544,"Ківі ваговий, кг",UAH,109.90,https://fora.ua/product/kivi-vagovyi-134544,,0,false
 2026-12-02,2026-12-02T09:53:43.798628+02:00,Фора,142571,"Яблуко Гала, кг",UAH,19.90,https://fora.ua/product/yabluko-gala-142571,24.90,20.08,true
 2026-12-02,2026-12-02T09:53:12.767171+02:00,Фора,144184,"Лайм, кг",UAH,339.90,https://fora.ua/product/laim-144184,,0,false
 2026-12-02,2026-12-02T09:53:18.969196+02:00,Фора,24,"Гранат, кг",UAH,159.90,https://fora.ua/product/granat-24,,0,false
@@ -1247,6 +1248,7 @@ date,checked_at,supplier,sku,product,currency,price,url,regular_price,discount_p
 2026-12-02,2026-12-02T09:52:17.889437+02:00,Фора,32547,"Огірок, кг",UAH,159.00,https://fora.ua/product/ogirok-32547,,0,false
 2026-12-02,2026-12-02T09:53:00.349553+02:00,Фора,32549,"Грейпфрут, кг",UAH,69.90,https://fora.ua/product/greipfrut-32549,,0,false
 2026-12-02,2026-12-02T09:51:59.218182+02:00,Фора,32550,"Лимон, кг",UAH,84.90,https://fora.ua/product/lymon-32550,,0,false
+2026-12-02,2026-12-02T17:24:49.646011+02:00,Фора,32551,"Мандарин, кг",UAH,74.90,https://fora.ua/product/mandaryn-32551,84.90,11.78,true
 2026-12-02,2026-12-02T09:52:30.305173+02:00,Фора,32589,"Томат, кг",UAH,149.00,https://fora.ua/product/tomat-32589,,0,false
 2026-12-02,2026-12-02T09:52:24.103058+02:00,Фора,32887,"Перець червоний, кг",UAH,219.00,https://fora.ua/product/perets-chervonyi-32887,,0,false
 2026-12-02,2026-12-02T09:53:56.251746+02:00,Фора,340212,"Ківі Голд кошик, шт",UAH,69.90,https://fora.ua/product/kivi-gold-koshyk-340212,79.90,12.52,true
