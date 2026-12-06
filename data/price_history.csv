@@ -1432,6 +1432,7 @@ date,checked_at,supplier,sku,product,currency,price,url,regular_price,discount_p
 2026-12-06,2026-12-06T09:54:12.295964+02:00,АТБ,155547,"Лимон Майер 1 гат, кг",UAH,73.95,https://www.atbmarket.com/product/limon-majer-1-gat,82.95,10.85,true
 2026-12-06,2026-12-06T09:52:23.239600+02:00,АТБ,1580,"Томати тепличні, кг",UAH,158.89,https://www.atbmarket.com/product/tomati-teplicni-1-gatunok,,0,false
 2026-12-06,2026-12-06T09:52:19.782531+02:00,АТБ,15844,"Лимон, кг",UAH,82.95,https://www.atbmarket.com/product/limon-1-gat,,0,false
+2026-12-06,2026-12-06T17:22:20.371577+02:00,АТБ,16145,"Огірки, кг",UAH,155.95,https://www.atbmarket.com/product/ogirki-1-gat,,0,false
 2026-12-06,2026-12-06T09:52:22.656571+02:00,АТБ,22401,"Перець солодкий червоний, кг",UAH,209.75,https://www.atbmarket.com/product/perec-solodkij-cervonij-1-gat,,0,false
 2026-12-06,2026-12-06T09:53:51.583716+02:00,АТБ,28499,"Яблуко Голден, кг",UAH,24.90,https://www.atbmarket.com/product/abluko-golden-1-gat,,0,false
 2026-12-06,2026-12-06T09:52:21.133960+02:00,АТБ,29,"Банан, кг",UAH,79.90,https://www.atbmarket.com/product/banan-1-gat,,0,false
@@ -1464,3 +1465,21 @@ date,checked_at,supplier,sku,product,currency,price,url,regular_price,discount_p
 2026-12-06,2026-12-06T09:54:11.026844+02:00,Варус,2640506,"Ківі Голд в кошику, шт",UAH,79.90,https://varus.ua/kivi-gold-v-korzinke,,0,false
 2026-12-06,2026-12-06T09:54:20.565536+02:00,Варус,2641677,"Мандарин Клементин, ваговий, кг",UAH,74.90,https://varus.ua/mandarin-klementin-vesovoj,99.9,25.03,true
 2026-12-06,2026-12-06T09:52:25.049895+02:00,Варус,2649124,Лимон Інтердонато ваговий,UAH,82.90,https://varus.ua/limon-biberciler-interdonato-vagovij,,0,false
+2026-12-06,2026-12-06T17:24:39.368025+02:00,Фора,1009377,"Хурма Джиро, кг",UAH,99.90,https://fora.ua/product/khurma-dzhyro-1009377,,0,false
+2026-12-06,2026-12-06T17:23:17.922608+02:00,Фора,134544,"Ківі ваговий, кг",UAH,109.90,https://fora.ua/product/kivi-vagovyi-134544,,0,false
+2026-12-06,2026-12-06T17:23:30.364023+02:00,Фора,142571,"Яблуко Гала, кг",UAH,19.90,https://fora.ua/product/yabluko-gala-142571,24.90,20.08,true
+2026-12-06,2026-12-06T17:22:59.228364+02:00,Фора,144184,"Лайм, кг",UAH,339.90,https://fora.ua/product/laim-144184,,0,false
+2026-12-06,2026-12-06T17:23:05.456535+02:00,Фора,24,"Гранат, кг",UAH,119.90,https://fora.ua/product/granat-24,159.90,25.02,true
+2026-12-06,2026-12-06T17:21:58.079020+02:00,Фора,32485,"Банан, кг",UAH,79.80,https://fora.ua/product/banan-32485,,0,false
+2026-12-06,2026-12-06T17:23:49.039134+02:00,Фора,32507,"Ківі кошик, шт",UAH,99.90,https://fora.ua/product/kivi-koshyk-32507,,0,false
+2026-12-06,2026-12-06T17:21:51.855516+02:00,Фора,32546,"Апельсин, кг",UAH,79.90,https://fora.ua/product/apelsyn-32546,94.90,15.81,true
+2026-12-06,2026-12-06T17:22:04.303932+02:00,Фора,32547,"Огірок, кг",UAH,139.00,https://fora.ua/product/ogirok-32547,159.00,12.58,true
+2026-12-06,2026-12-06T17:22:46.772623+02:00,Фора,32549,"Грейпфрут, кг",UAH,74.90,https://fora.ua/product/greipfrut-32549,89.90,16.69,true
+2026-12-06,2026-12-06T17:21:45.582042+02:00,Фора,32550,"Лимон, кг",UAH,84.90,https://fora.ua/product/lymon-32550,,0,false
+2026-12-06,2026-12-06T17:22:40.544109+02:00,Фора,32551,"Мандарин, кг",UAH,74.90,https://fora.ua/product/mandaryn-32551,,0,false
+2026-12-06,2026-12-06T17:22:16.764835+02:00,Фора,32589,"Томат, кг",UAH,149.00,https://fora.ua/product/tomat-32589,,0,false
+2026-12-06,2026-12-06T17:22:10.535323+02:00,Фора,32887,"Перець червоний, кг",UAH,219.00,https://fora.ua/product/perets-chervonyi-32887,,0,false
+2026-12-06,2026-12-06T17:23:42.809453+02:00,Фора,340212,"Ківі Голд кошик, шт",UAH,69.90,https://fora.ua/product/kivi-gold-koshyk-340212,79.90,12.52,true
+2026-12-06,2026-12-06T17:23:24.146939+02:00,Фора,58480,"Яблуко Голден, кг",UAH,29.90,https://fora.ua/product/yabluko-golden-58480,39.90,25.06,true
+2026-12-06,2026-12-06T17:22:53.003200+02:00,Фора,837324,"Помело, кг",UAH,89.90,https://fora.ua/product/pomelo-837324,109.90,18.20,true
+2026-12-06,2026-12-06T17:23:11.700584+02:00,Фора,837334,"Хурма Шарон, кг",UAH,119.90,https://fora.ua/product/khurma-sharon-837334,,0,false
