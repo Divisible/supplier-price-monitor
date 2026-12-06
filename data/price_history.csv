@@ -1426,3 +1426,41 @@ date,checked_at,supplier,sku,product,currency,price,url,regular_price,discount_p
 2026-12-05,2026-12-05T09:53:40.899209+02:00,Фора,593870,"Яблуко Ред Чіф, кг",UAH,24.90,https://fora.ua/product/yabluko-red-chif-593870,39.90,37.59,true
 2026-12-05,2026-12-05T09:52:57.161653+02:00,Фора,837324,"Помело, кг",UAH,89.90,https://fora.ua/product/pomelo-837324,109.90,18.20,true
 2026-12-05,2026-12-05T09:53:15.897324+02:00,Фора,837334,"Хурма Шарон, кг",UAH,119.90,https://fora.ua/product/khurma-sharon-837334,,0,false
+2026-12-06,2026-12-06T09:53:47.372709+02:00,АТБ,1077,"Мандарини, кг",UAH,73.95,https://www.atbmarket.com/product/mandarini-1gat,82.95,10.85,true
+2026-12-06,2026-12-06T09:53:53.609851+02:00,АТБ,134803,"Ківі Голд у кошику 0,5кг, шт",UAH,69.90,https://www.atbmarket.com/product/kivi-gold-u-kosiku-05kg?query=%D0%BA%D1%96%D0%B2%D1%96,,0,false
+2026-12-06,2026-12-06T09:53:48.783450+02:00,АТБ,14990,"Помело, кг",UAH,99.90,https://www.atbmarket.com/product/pomelo-1-gat,,0,false
+2026-12-06,2026-12-06T09:54:12.295964+02:00,АТБ,155547,"Лимон Майер 1 гат, кг",UAH,73.95,https://www.atbmarket.com/product/limon-majer-1-gat,82.95,10.85,true
+2026-12-06,2026-12-06T09:52:23.239600+02:00,АТБ,1580,"Томати тепличні, кг",UAH,158.89,https://www.atbmarket.com/product/tomati-teplicni-1-gatunok,,0,false
+2026-12-06,2026-12-06T09:52:19.782531+02:00,АТБ,15844,"Лимон, кг",UAH,82.95,https://www.atbmarket.com/product/limon-1-gat,,0,false
+2026-12-06,2026-12-06T09:52:22.656571+02:00,АТБ,22401,"Перець солодкий червоний, кг",UAH,209.75,https://www.atbmarket.com/product/perec-solodkij-cervonij-1-gat,,0,false
+2026-12-06,2026-12-06T09:53:51.583716+02:00,АТБ,28499,"Яблуко Голден, кг",UAH,24.90,https://www.atbmarket.com/product/abluko-golden-1-gat,,0,false
+2026-12-06,2026-12-06T09:52:21.133960+02:00,АТБ,29,"Банан, кг",UAH,79.90,https://www.atbmarket.com/product/banan-1-gat,,0,false
+2026-12-06,2026-12-06T09:53:50.117816+02:00,АТБ,29046,"Хурма Персимона, кг",UAH,129.89,https://www.atbmarket.com/product/hurma-persimona-1-gat,,0,false
+2026-12-06,2026-12-06T09:53:49.427393+02:00,АТБ,352,"Гранат, кг",UAH,129.89,https://www.atbmarket.com/product/granat-1gat,,0,false
+2026-12-06,2026-12-06T09:53:48.081183+02:00,АТБ,353,"Грейпфрут, кг",UAH,69.95,https://www.atbmarket.com/product/grejpfrut-1gat,84.80,17.51,true
+2026-12-06,2026-12-06T09:52:20.470920+02:00,АТБ,39533,"Апельсин, кг",UAH,89.90,https://www.atbmarket.com/product/apelsin-vag-1-gat,,0,false
+2026-12-06,2026-12-06T09:53:52.296154+02:00,АТБ,40330,"Яблуко Гала, кг",UAH,19.90,https://www.atbmarket.com/product/abluko-gala-1-gat,24.90,20.08,true
+2026-12-06,2026-12-06T09:54:11.681219+02:00,АТБ,57703,"Хурма Піраміда 1 гат, кг",UAH,107.95,https://www.atbmarket.com/product/hurma-piramida-1-gat,129.95,16.93,true
+2026-12-06,2026-12-06T09:53:50.812604+02:00,АТБ,578,"Ківі, кг",UAH,109.89,https://www.atbmarket.com/product/kivi-vagove-1gat,,0,false
+2026-12-06,2026-12-06T09:53:52.924835+02:00,АТБ,58505,"Яблуко Ред Чіф 1 гат, кг",UAH,29.90,https://www.atbmarket.com/product/abluko-red-cif-1-gat,,0,false
+2026-12-06,2026-12-06T09:53:54.612214+02:00,АТБ,73789,"Ківі у кошику 2 гат., шт",UAH,98.90,https://www.atbmarket.com/product/kivi-u-kosiku-2-gat?query=%D0%BA%D1%96%D0%B2%D1%96,,0,false
+2026-12-06,2026-12-06T09:54:13.811195+02:00,АТБ,95731,"Клементин 1 гат, кг",UAH,94.95,https://www.atbmarket.com/product/klementin-1-gat,,0,false
+2026-12-06,2026-12-06T09:52:28.499465+02:00,Варус,127622,Банан ваговий,UAH,79.90,https://varus.ua/banan-vag,,0,false
+2026-12-06,2026-12-06T09:52:26.925861+02:00,Варус,127797,Апельсин ваговий,UAH,94.90,https://varus.ua/apelsin-vag,,0,false
+2026-12-06,2026-12-06T09:53:58.202215+02:00,Варус,127803,"Грейпфрут ваговий, кг",UAH,69.90,https://varus.ua/greypfrut-vag,84.9,17.67,true
+2026-12-06,2026-12-06T09:53:59.883989+02:00,Варус,127810,"Помело вагове, кг",UAH,99.90,https://varus.ua/pomelo-vag,,0,false
+2026-12-06,2026-12-06T09:54:18.940119+02:00,Варус,128855,"Світі вагове, кг",UAH,119.90,https://varus.ua/sviti-vag,139.9,14.30,true
+2026-12-06,2026-12-06T09:54:01.557187+02:00,Варус,128915,"Гранат ваговий, кг",UAH,129.90,https://varus.ua/granat-vag,,0,false
+2026-12-06,2026-12-06T09:54:04.742162+02:00,Варус,128923,"Ківі вагове, кг",UAH,109.90,https://varus.ua/kivi-vag,,0,false
+2026-12-06,2026-12-06T09:54:15.618306+02:00,Варус,128935,"Хурма Піраміда вагова, кг",UAH,129.90,https://varus.ua/hurma-vag,149.9,13.34,true
+2026-12-06,2026-12-06T09:54:08.108841+02:00,Варус,128941,"Яблуко Гала вагове, кг",UAH,21.90,https://varus.ua/yabluko-gala-1-gatunok-vag,24.9,12.05,true
+2026-12-06,2026-12-06T09:54:06.509173+02:00,Варус,128951,"Яблуко Голден вагове, кг",UAH,21.90,https://varus.ua/yabluko-golden-1-gatunok-vag,24.9,12.05,true
+2026-12-06,2026-12-06T09:54:03.209012+02:00,Варус,159700,"Хурма Персимона солодка вагова, кг",UAH,109.90,https://varus.ua/hurma-persimona-vag,129.9,15.40,true
+2026-12-06,2026-12-06T09:52:29.976211+02:00,Варус,2507408,Огірок тепличний ваговий,UAH,169.90,https://varus.ua/ogirok-teplichniy-1-gatunok-vag,,0,false
+2026-12-06,2026-12-06T09:52:31.517730+02:00,Варус,2544821,Перець червоний ваговий,UAH,219.90,https://varus.ua/perec-chervoniy-1-gatunok-vag,,0,false
+2026-12-06,2026-12-06T09:54:17.285785+02:00,Варус,2573109,"Лимон Мейер ваговий, кг",UAH,69.90,https://varus.ua/limon-meyer-vag,82.9,15.68,true
+2026-12-06,2026-12-06T09:52:33.323739+02:00,Варус,2607223,Томат ваговий,UAH,159.90,https://varus.ua/pomidor-na-giltsivag,,0,false
+2026-12-06,2026-12-06T09:53:56.394097+02:00,Варус,2622179,"Мандарин Сатсума ваговий, кг",UAH,79.90,https://varus.ua/mandarin-vagovij2,84.9,5.89,true
+2026-12-06,2026-12-06T09:54:11.026844+02:00,Варус,2640506,"Ківі Голд в кошику, шт",UAH,79.90,https://varus.ua/kivi-gold-v-korzinke,,0,false
+2026-12-06,2026-12-06T09:54:20.565536+02:00,Варус,2641677,"Мандарин Клементин, ваговий, кг",UAH,74.90,https://varus.ua/mandarin-klementin-vesovoj,99.9,25.03,true
+2026-12-06,2026-12-06T09:52:25.049895+02:00,Варус,2649124,Лимон Інтердонато ваговий,UAH,82.90,https://varus.ua/limon-biberciler-interdonato-vagovij,,0,false
