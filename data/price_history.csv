@@ -1514,10 +1514,10 @@ date,checked_at,supplier,sku,product,currency,price,url,regular_price,discount_p
 2026-12-07,2026-12-07T09:54:36.251985+02:00,Варус,128941,"Яблуко Гала вагове, кг",UAH,21.90,https://varus.ua/yabluko-gala-1-gatunok-vag,24.9,12.05,true
 2026-12-07,2026-12-07T09:54:34.534991+02:00,Варус,128951,"Яблуко Голден вагове, кг",UAH,24.90,https://varus.ua/yabluko-golden-1-gatunok-vag,,0,false
 2026-12-07,2026-12-07T09:54:31.009819+02:00,Варус,159700,"Хурма Персимона солодка вагова, кг",UAH,129.90,https://varus.ua/hurma-persimona-vag,,0,false
-2026-12-07,2026-12-07T09:52:51.551947+02:00,Варус,2507408,Огірок тепличний ваговий,UAH,169.90,https://varus.ua/ogirok-teplichniy-1-gatunok-vag,,0,false
+2026-12-07,2026-12-07T17:22:38.104482+02:00,Варус,2507408,Огірок тепличний ваговий,UAH,129.90,https://varus.ua/ogirok-teplichniy-1-gatunok-vag,169.9,23.54,true
 2026-12-07,2026-12-07T09:52:53.310934+02:00,Варус,2544821,Перець червоний ваговий,UAH,219.90,https://varus.ua/perec-chervoniy-1-gatunok-vag,,0,false
 2026-12-07,2026-12-07T09:54:47.298339+02:00,Варус,2573109,"Лимон Мейер ваговий, кг",UAH,69.90,https://varus.ua/limon-meyer-vag,82.9,15.68,true
-2026-12-07,2026-12-07T09:52:56.005311+02:00,Варус,2607223,Томат ваговий,UAH,159.90,https://varus.ua/pomidor-na-giltsivag,,0,false
+2026-12-07,2026-12-07T17:22:41.862871+02:00,Варус,2607223,Томат ваговий,UAH,129.90,https://varus.ua/pomidor-na-giltsivag,159.9,18.76,true
 2026-12-07,2026-12-07T09:54:24.087497+02:00,Варус,2622179,"Мандарин Сатсума ваговий, кг",UAH,84.90,https://varus.ua/mandarin-vagovij2,,0,false
 2026-12-07,2026-12-07T09:54:40.073755+02:00,Варус,2640506,"Ківі Голд в кошику, шт",UAH,79.90,https://varus.ua/kivi-gold-v-korzinke,,0,false
 2026-12-07,2026-12-07T09:54:50.935224+02:00,Варус,2641677,"Мандарин Клементин, ваговий, кг",UAH,74.90,https://varus.ua/mandarin-klementin-vesovoj,99.9,25.03,true
