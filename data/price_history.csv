@@ -1567,7 +1567,7 @@ date,checked_at,supplier,sku,product,currency,price,url,regular_price,discount_p
 2026-12-08,2026-12-08T09:54:16.386064+02:00,Варус,128923,"Ківі вагове, кг",UAH,109.90,https://varus.ua/kivi-vag,,0,false
 2026-12-08,2026-12-08T09:54:28.846089+02:00,Варус,128935,"Хурма Піраміда вагова, кг",UAH,129.90,https://varus.ua/hurma-vag,149.9,13.34,true
 2026-12-08,2026-12-08T09:54:21.105760+02:00,Варус,128941,"Яблуко Гала вагове, кг",UAH,24.90,https://varus.ua/yabluko-gala-1-gatunok-vag,,0,false
-2026-12-08,2026-12-08T09:54:18.933345+02:00,Варус,128951,"Яблуко Голден вагове, кг",UAH,24.90,https://varus.ua/yabluko-golden-1-gatunok-vag,,0,false
+2026-12-08,2026-12-08T17:24:31.127309+02:00,Варус,128951,"Яблуко Голден вагове, кг",UAH,22.50,https://varus.ua/yabluko-golden-1-gatunok-vag,24.9,9.64,true
 2026-12-08,2026-12-08T09:54:14.248074+02:00,Варус,159700,"Хурма Персимона солодка вагова, кг",UAH,119.90,https://varus.ua/hurma-persimona-vag,,0,false
 2026-12-08,2026-12-08T09:52:39.327652+02:00,Варус,2507408,Огірок тепличний ваговий,UAH,129.90,https://varus.ua/ogirok-teplichniy-1-gatunok-vag,169.9,23.54,true
 2026-12-08,2026-12-08T09:52:40.977419+02:00,Варус,2544821,Перець червоний ваговий,UAH,219.90,https://varus.ua/perec-chervoniy-1-gatunok-vag,,0,false
@@ -1592,5 +1592,6 @@ date,checked_at,supplier,sku,product,currency,price,url,regular_price,discount_p
 2026-12-08,2026-12-08T09:52:21.541211+02:00,Фора,32887,"Перець червоний, кг",UAH,219.00,https://fora.ua/product/perets-chervonyi-32887,,0,false
 2026-12-08,2026-12-08T09:53:51.127053+02:00,Фора,340212,"Ківі Голд кошик, шт",UAH,79.90,https://fora.ua/product/kivi-gold-koshyk-340212,,0,false
 2026-12-08,2026-12-08T09:53:32.547550+02:00,Фора,58480,"Яблуко Голден, кг",UAH,29.90,https://fora.ua/product/yabluko-golden-58480,39.90,25.06,true
+2026-12-08,2026-12-08T17:23:56.330804+02:00,Фора,593870,"Яблуко Ред Чіф, кг",UAH,24.90,https://fora.ua/product/yabluko-red-chif-593870,39.90,37.59,true
 2026-12-08,2026-12-08T09:53:01.579399+02:00,Фора,837324,"Помело, кг",UAH,89.90,https://fora.ua/product/pomelo-837324,109.90,18.20,true
 2026-12-08,2026-12-08T09:53:20.163936+02:00,Фора,837334,"Хурма Шарон, кг",UAH,119.90,https://fora.ua/product/khurma-sharon-837334,,0,false
