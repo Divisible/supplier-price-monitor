@@ -1672,7 +1672,7 @@ date,checked_at,supplier,sku,product,currency,price,url,regular_price,discount_p
 2026-12-10,2026-12-10T09:54:25.563113+02:00,АТБ,95731,"Клементин 1 гат, кг",UAH,79.90,https://www.atbmarket.com/product/klementin-1-gat,94.95,15.85,true
 2026-12-10,2026-12-10T09:52:27.997990+02:00,Варус,127622,Банан ваговий,UAH,69.90,https://varus.ua/banan-vag,79.9,12.52,true
 2026-12-10,2026-12-10T09:52:26.184160+02:00,Варус,127797,Апельсин ваговий,UAH,94.90,https://varus.ua/apelsin-vag,,0,false
-2026-12-10,2026-12-10T09:54:05.533360+02:00,Варус,127803,"Грейпфрут ваговий, кг",UAH,84.90,https://varus.ua/greypfrut-vag,,0,false
+2026-12-10,2026-12-10T17:24:27.369673+02:00,Варус,127803,"Грейпфрут ваговий, кг",UAH,79.90,https://varus.ua/greypfrut-vag,,0,false
 2026-12-10,2026-12-10T09:54:07.524016+02:00,Варус,127810,"Помело вагове, кг",UAH,99.90,https://varus.ua/pomelo-vag,,0,false
 2026-12-10,2026-12-10T09:54:31.363997+02:00,Варус,128855,"Світі вагове, кг",UAH,139.90,https://varus.ua/sviti-vag,,0,false
 2026-12-10,2026-12-10T09:54:09.645956+02:00,Варус,128915,"Гранат ваговий, кг",UAH,129.90,https://varus.ua/granat-vag,,0,false
@@ -1691,6 +1691,7 @@ date,checked_at,supplier,sku,product,currency,price,url,regular_price,discount_p
 2026-12-10,2026-12-10T09:52:22.991542+02:00,Варус,2649124,Лимон Інтердонато ваговий,UAH,74.90,https://varus.ua/limon-biberciler-interdonato-vagovij,82.9,9.65,true
 2026-12-10,2026-12-10T09:53:19.484161+02:00,Фора,134544,"Ківі ваговий, кг",UAH,89.90,https://fora.ua/product/kivi-vagovyi-134544,109.90,18.20,true
 2026-12-10,2026-12-10T09:53:31.950917+02:00,Фора,142571,"Яблуко Гала, кг",UAH,19.90,https://fora.ua/product/yabluko-gala-142571,24.90,20.08,true
+2026-12-10,2026-12-10T17:23:28.895571+02:00,Фора,24,"Гранат, кг",UAH,159.90,https://fora.ua/product/granat-24,,0,false
 2026-12-10,2026-12-10T09:51:56.134659+02:00,Фора,32485,"Банан, кг",UAH,79.80,https://fora.ua/product/banan-32485,,0,false
 2026-12-10,2026-12-10T09:53:50.644593+02:00,Фора,32507,"Ківі кошик, шт",UAH,99.90,https://fora.ua/product/kivi-koshyk-32507,,0,false
 2026-12-10,2026-12-10T09:51:49.895186+02:00,Фора,32546,"Апельсин, кг",UAH,74.90,https://fora.ua/product/apelsyn-32546,94.90,21.07,true
