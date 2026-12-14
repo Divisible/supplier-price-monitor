@@ -1896,7 +1896,7 @@ date,checked_at,supplier,sku,product,currency,price,url,regular_price,discount_p
 2026-12-14,2026-12-14T09:54:17.242264+02:00,АТБ,58505,"Яблуко Ред Чіф 1 гат, кг",UAH,29.90,https://www.atbmarket.com/product/abluko-red-cif-1-gat,,0,false
 2026-12-14,2026-12-14T09:54:18.930981+02:00,АТБ,73789,"Ківі у кошику 2 гат., шт",UAH,89.90,https://www.atbmarket.com/product/kivi-u-kosiku-2-gat?query=%D0%BA%D1%96%D0%B2%D1%96,98.90,9.10,true
 2026-12-14,2026-12-14T09:54:41.361887+02:00,АТБ,95731,"Клементин 1 гат, кг",UAH,79.90,https://www.atbmarket.com/product/klementin-1-gat,94.95,15.85,true
-2026-12-14,2026-12-14T09:52:51.740003+02:00,Варус,127622,Банан ваговий,UAH,59.90,https://varus.ua/banan-vag,79.9,25.03,true
+2026-12-14,2026-12-14T17:22:24.407086+02:00,Варус,127622,Банан ваговий,UAH,64.90,https://varus.ua/banan-vag,79.9,18.77,true
 2026-12-14,2026-12-14T09:52:50.176616+02:00,Варус,127797,Апельсин ваговий,UAH,89.90,https://varus.ua/apelsin-vag,,0,false
 2026-12-14,2026-12-14T09:54:22.342017+02:00,Варус,127803,"Грейпфрут ваговий, кг",UAH,79.90,https://varus.ua/greypfrut-vag,,0,false
 2026-12-14,2026-12-14T09:54:24.138202+02:00,Варус,127810,"Помело вагове, кг",UAH,99.90,https://varus.ua/pomelo-vag,,0,false
