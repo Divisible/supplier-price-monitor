@@ -2123,7 +2123,7 @@ date,checked_at,supplier,sku,product,currency,price,url,regular_price,discount_p
 2026-12-18,2026-12-18T09:54:30.034071+02:00,АТБ,95731,"Клементин 1 гат, кг",UAH,79.90,https://www.atbmarket.com/product/klementin-1-gat,94.95,15.85,true
 2026-12-18,2026-12-18T09:52:36.984374+02:00,Варус,127622,Банан ваговий,UAH,64.90,https://varus.ua/banan-vag,79.9,18.77,true
 2026-12-18,2026-12-18T09:52:35.174463+02:00,Варус,127797,Апельсин ваговий,UAH,74.90,https://varus.ua/apelsin-vag,85.9,12.81,true
-2026-12-18,2026-12-18T09:54:11.624706+02:00,Варус,127803,"Грейпфрут ваговий, кг",UAH,82.90,https://varus.ua/greypfrut-vag,,0,false
+2026-12-18,2026-12-18T17:24:10.028912+02:00,Варус,127803,"Грейпфрут ваговий, кг",UAH,69.90,https://varus.ua/greypfrut-vag,82.9,15.68,true
 2026-12-18,2026-12-18T09:54:13.471134+02:00,Варус,127810,"Помело вагове, кг",UAH,79.90,https://varus.ua/pomelo-vag,99.9,20.02,true
 2026-12-18,2026-12-18T09:54:36.045715+02:00,Варус,128855,"Світі вагове, кг",UAH,139.90,https://varus.ua/sviti-vag,,0,false
 2026-12-18,2026-12-18T09:54:15.331469+02:00,Варус,128915,"Гранат ваговий, кг",UAH,129.90,https://varus.ua/granat-vag,,0,false
@@ -2138,7 +2138,7 @@ date,checked_at,supplier,sku,product,currency,price,url,regular_price,discount_p
 2026-12-18,2026-12-18T09:52:42.532792+02:00,Варус,2607223,Томат ваговий,UAH,169.90,https://varus.ua/pomidor-na-giltsivag,,0,false
 2026-12-18,2026-12-18T09:54:09.790540+02:00,Варус,2622179,"Мандарин Сатсума ваговий, кг",UAH,79.90,https://varus.ua/mandarin-vagovij2,82.9,3.62,true
 2026-12-18,2026-12-18T09:54:26.521075+02:00,Варус,2640506,"Ківі Голд в кошику, шт",UAH,79.90,https://varus.ua/kivi-gold-v-korzinke,,0,false
-2026-12-18,2026-12-18T09:54:37.904471+02:00,Варус,2641677,"Мандарин Клементин, ваговий, кг",UAH,89.90,https://varus.ua/mandarin-klementin-vesovoj,109.9,18.20,true
+2026-12-18,2026-12-18T17:24:33.065279+02:00,Варус,2641677,"Мандарин Клементин, ваговий, кг",UAH,79.90,https://varus.ua/mandarin-klementin-vesovoj,109.9,27.30,true
 2026-12-18,2026-12-18T09:52:33.276508+02:00,Варус,2649124,Лимон Інтердонато ваговий,UAH,84.90,https://varus.ua/limon-biberciler-interdonato-vagovij,,0,false
 2026-12-18,2026-12-18T09:53:26.483173+02:00,Фора,134544,"Ківі ваговий, кг",UAH,109.90,https://fora.ua/product/kivi-vagovyi-134544,,0,false
 2026-12-18,2026-12-18T09:53:39.003429+02:00,Фора,142571,"Яблуко Гала, кг",UAH,19.90,https://fora.ua/product/yabluko-gala-142571,24.90,20.08,true
