@@ -2355,7 +2355,7 @@ date,checked_at,supplier,sku,product,currency,price,url,regular_price,discount_p
 2026-12-22,2026-12-22T09:52:43.437067+02:00,Варус,2507408,Огірок тепличний ваговий,UAH,169.90,https://varus.ua/ogirok-teplichniy-1-gatunok-vag,,0,false
 2026-12-22,2026-12-22T09:52:45.152901+02:00,Варус,2544821,Перець червоний ваговий,UAH,249.90,https://varus.ua/perec-chervoniy-1-gatunok-vag,,0,false
 2026-12-22,2026-12-22T09:54:37.447986+02:00,Варус,2573109,"Лимон Мейер ваговий, кг",UAH,74.90,https://varus.ua/limon-meyer-vag,84.9,11.78,true
-2026-12-22,2026-12-22T09:52:47.159867+02:00,Варус,2607223,Томат ваговий,UAH,181.80,https://varus.ua/pomidor-na-giltsivag,,0,false
+2026-12-22,2026-12-22T17:22:55.451083+02:00,Варус,2607223,Томат ваговий,UAH,192.50,https://varus.ua/pomidor-na-giltsivag,,0,false
 2026-12-22,2026-12-22T09:54:15.307087+02:00,Варус,2622179,"Мандарин Сатсума ваговий, кг",UAH,79.90,https://varus.ua/mandarin-vagovij2,82.9,3.62,true
 2026-12-22,2026-12-22T09:54:41.146435+02:00,Варус,2641677,"Мандарин Клементин, ваговий, кг",UAH,89.90,https://varus.ua/mandarin-klementin-vesovoj,109.9,18.20,true
 2026-12-22,2026-12-22T09:52:37.243686+02:00,Варус,2649124,Лимон Інтердонато ваговий,UAH,84.90,https://varus.ua/limon-biberciler-interdonato-vagovij,,0,false
