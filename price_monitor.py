@@ -79,7 +79,10 @@ def parse_product_prices(details, sku, expected_unit=None):
     sku_line = re.search(r"(?m)^[ \t]*" + re.escape(sku) + r"[ \t]*$", normalized)
     if not sku_line:
         raise ForaCardError("SKU_NOT_FOUND")
-    if len(re.findall(r"(?<!\d)" + re.escape(sku) + r"(?!\d)", normalized)) != 1:
+    # A standalone discount (e.g. -24% for SKU 24) is not a second identifier.
+    # Keep the original block for the strict price and unit validation below.
+    identity = re.sub(r"(?m)^[ \t]*[-−]\d{1,2}(?:[,.]\d{1,2})?%[ \t]*$", "", normalized)
+    if identity.count("Артикул:") > 1 or len(re.findall(r"(?<!\d)" + re.escape(sku) + r"(?!\d)", identity)) != 1:
         raise ForaCardError("SKU_AMBIGUOUS")
     if "Артикул:" in normalized and not normalized[:sku_line.start()].rstrip().endswith("Артикул:"):
         raise ForaCardError("SKU_NOT_FOUND")

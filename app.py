@@ -143,6 +143,9 @@ def show_price_table(rows, overview=False, promotions=False):
     formats = {}
     if overview:
         columns = ["canonical_name", *KEY, "url", *PRICE_FIELDS]
+        if not promotions and "offer_status" in rows:
+            columns.insert(4, "offer_status")
+            config["offer_status"] = "Статус цены"
         config.update({field: PRICE_LABELS[field] for field in ["canonical_name", *KEY]})
         config["url"] = st.column_config.LinkColumn("Товар")
         formats["url"] = dict(zip(rows["url"], rows["product"])).get
@@ -180,6 +183,8 @@ def page_rows(rows, size, key):
 
 def show_current_prices(catalog, fresh, mapping):
     fields = [*KEY, "price", "is_promo", "regular_price", "reported_discount"]
+    if "offer_status" in fresh:
+        fields.append("offer_status")
     current = catalog.merge(fresh.reindex(columns=fields), on=KEY, how="left", validate="one_to_one")
     if mapping is None:
         current["canonical_name"] = pd.NA
@@ -276,7 +281,52 @@ def freshness(day, today):
     return "Свежая" if age <= 1 else "Устарела"
 
 
-def show_comparison(data, today, mapping):
+def empty_attempts():
+    rows = pd.DataFrame(columns=[*KEY, "status", "reason"])
+    rows["checked_at"] = pd.Series(dtype=pd.DatetimeTZDtype(tz=KYIV))
+    return rows
+
+
+def load_attempts():
+    path = HISTORY.with_name("collection_status.csv")
+    fields = [*KEY, "status", "checked_at", "reason"]
+    if not path.exists():
+        return empty_attempts()
+    attempts = pd.read_csv(path, dtype=str, usecols=fields, keep_default_na=False)
+    if attempts.duplicated(KEY).any() or attempts[KEY].eq("").any().any():
+        raise ValueError("Неоднозначная пара поставщик/SKU в диагностике.")
+    if any(datetime.fromisoformat(value).tzinfo is None for value in attempts["checked_at"]):
+        raise ValueError("Для проверки нужен часовой пояс.")
+    attempts["checked_at"] = pd.to_datetime(attempts["checked_at"], format="ISO8601", utc=True).dt.tz_convert(KYIV)
+    return attempts
+
+
+def current_offers(catalog, current, attempts, today):
+    """Keep the historical observation separate from the result of the latest check."""
+    rows = catalog[KEY].merge(current, on=KEY, how="left", validate="one_to_one")
+    rows = rows.merge(attempts.rename(columns={"checked_at": "attempt_at"}), on=KEY,
+                      how="left", validate="one_to_one")
+    observed = rows["date"].dt.date
+    checked = rows["attempt_at"].dt.date
+    fresh = observed.map(lambda day: freshness(day, today) == "Свежая")
+    # Unchanged evening prices retain their morning timestamp in the daily CSV.
+    relevant = (checked.map(lambda day: freshness(day, today) == "Свежая")
+                & (rows["checked_at"].isna() | rows["attempt_at"].ge(rows["checked_at"])))
+    status = rows["status"].where(relevant)
+    rows["confirmed"] = fresh & status.eq("ok") & checked.eq(observed)
+    rows["offer_status"] = observed.map(lambda day: freshness(day, today))
+    rows.loc[fresh, "offer_status"] = "⚠ Не подтверждена"
+    rows.loc[rows["confirmed"], "offer_status"] = "Подтверждена"
+    rows.loc[status.eq("error") & ~fresh, "offer_status"] = "Ошибка проверки"
+    rows.loc[status.eq("price_missing"), "offer_status"] = "Без цены"
+    rows.loc[status.eq("out_of_stock"), "offer_status"] = "Нет в наличии"
+    hidden = ~fresh | status.isin(["price_missing", "out_of_stock"])
+    rows["is_promo"] = rows["is_promo"].astype("boolean").mask(hidden)
+    rows.loc[hidden, ["price", "regular_price", "reported_discount"]] = pd.NA
+    return rows
+
+
+def show_comparison(data, today, mapping, confirmed):
     if mapping is None:
         st.info("Сравнение недоступно без справочника товаров.")
         return
@@ -293,19 +343,23 @@ def show_comparison(data, today, mapping):
         return
     rows = data.merge(group, on=KEY, validate="many_to_one").sort_values(["supplier", "date"])
     rows = rows[rows["date"].dt.date <= today]
-    latest = group.merge(rows.groupby("supplier").tail(1)[[*KEY, "date", "price"]], on=KEY, how="left")
-    fresh = latest["date"].dt.date.map(lambda day: freshness(day, today)).eq("Свежая")
-    if fresh.any():
-        prices = latest.loc[fresh, "price"]
+    latest = group.merge(confirmed[[*KEY, "price"]], on=KEY, how="left", validate="one_to_one")
+    prices = latest["price"].dropna()
+    if len(prices) >= 2:
         low, high = prices.min(), prices.max()
         spread = high - low
         with kpis:
             metric_cards("compare", ["Минимум у поставщиков", "Максимум у поставщиков", "Разница, грн", "Разница, %"],
                          [metric_amount(low, "₴"), metric_amount(high, "₴"),
-                          metric_amount(spread if len(prices) > 1 else None, "₴"),
-                          metric_amount(100 * spread / low if len(prices) > 1 else None, "%")])
+                          metric_amount(spread, "₴"), metric_amount(100 * spread / low, "%")])
+    elif len(prices) == 1:
+        kpis.info("Для сравнения нужна подтверждённая цена ещё одного поставщика.")
     else:
-        kpis.info("Нет свежих цен")
+        kpis.info("Нет подтверждённых свежих цен.")
+
+    missing = latest.loc[latest["price"].isna(), "supplier"]
+    if not missing.empty:
+        st.caption(f"Без подтверждённой цены — {', '.join(missing)}. В истории сохранены прошлые наблюдения.")
 
     st.subheader("История цен поставщиков")
     days = None if period == "Весь период" else int(period.split()[0])
@@ -316,10 +370,6 @@ def show_comparison(data, today, mapping):
         st.info("За выбранный период наблюдений нет.")
     else:
         show_supplier_history(rows, group, days, today)
-
-    if (~fresh).any():
-        missing = ", ".join(latest.loc[~fresh, "supplier"])
-        st.warning(f"Нет свежих наблюдений: {missing}. Эти поставщики исключены из расчёта.")
 
 
 def show_supplier_history(rows, group, days, today):
@@ -397,20 +447,23 @@ def promo_filters(data, mapping, key):
     return data, right
 
 
-def show_promo_history(data, current, today, mapping, kpis):
+def show_promo_history(data, active, today, mapping, kpis):
     st.subheader("История промоакций")
     data, right = promo_filters(data, mapping, "promo_history")
     window = right.selectbox("Период", [7, 30, 90, None], index=1, key="promo_history_window",
                              format_func=lambda days: f"{days} дней" if days else "Всё время",
                              on_change=st.session_state.update, args=({"promo_history_page": 1},), required=True)
     periods = promo_periods(data, today)
+    if not periods.empty:
+        confirmed = periods.set_index(KEY).index.isin(active.set_index(KEY).index)
+        periods.loc[periods["status"].eq("Активна") & ~confirmed, "status"] = "Неизвестно"
     if window and not periods.empty:
         cutoff = today - timedelta(days=window - 1)
         through = periods["ended"].where(periods["ended"].notna(), periods["last"])
         periods = periods.loc[through >= cutoff]
     st.caption("Показаны периоды, пересекающие выбранный интервал по датам наблюдений. "
                "Длительность — от первого до последнего подтверждения включительно. "
-               "Активность подтверждается наблюдением за сегодня или вчера по Киеву.")
+               "Для действующей акции нужна успешная последняя проверка за сегодня или вчера по Киеву.")
     values = ["Нет данных"] * 4
     if not periods.empty:
         closed = periods[periods["status"] == "Завершена"]
@@ -458,24 +511,21 @@ def diagnostic_summary(positions):
     return result
 
 
-def show_diagnostics(current, today, catalog, mapping, data):
+def show_diagnostics(current, today, catalog, mapping, data, attempts=None):
     if catalog is None:
         st.warning("Каталог не удалось прочитать. Диагностика позиций недоступна.")
         return False
     positions = catalog.copy()
     try:
         path = HISTORY.with_name("collection_status.csv")
-        fields = [*KEY, "status", "checked_at", "reason"]
-        attempts = pd.DataFrame(columns=fields)
-        if path.exists():
-            attempts = pd.read_csv(path, dtype=str, usecols=fields, keep_default_na=False)
-            attempts["checked_at"] = pd.to_datetime(attempts["checked_at"], format="ISO8601", utc=True).dt.tz_convert(KYIV)
-        else:
+        if attempts is None:
+            attempts = load_attempts()
+        if not path.exists():
             st.info("Файл диагностики ещё не создан. Статусы появятся после сбора.")
         positions = positions.merge(attempts, on=KEY, how="left", validate="one_to_one")
         successes = current.reindex(columns=[*KEY, "price", "date"])
         positions = positions.merge(successes, on=KEY, how="left", validate="one_to_one")
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, OverflowError) as exc:
         st.warning(f"Не удалось загрузить диагностику: {exc}")
         return False
     positions["date"] = pd.to_datetime(positions["date"])
@@ -615,16 +665,22 @@ def main():
     current = latest_prices(data)
     last = data["checked_at"].max()
     today = datetime.now(KYIV).date()
-    fresh = current["date"].dt.date.map(lambda day: freshness(day, today)).eq("Свежая")
-    active = current.loc[current["is_promo"].eq(True).fillna(False) & fresh]
     items = catalog if catalog is not None else current[[*KEY, "product", "url"]]
+    try:
+        attempts = load_attempts()
+    except (OSError, ValueError, OverflowError) as exc:
+        st.warning(f"Статусы проверок недоступны. Цены не подтверждены. {exc}")
+        attempts = empty_attempts()
+    offers = current_offers(items, current, attempts, today)
+    confirmed = offers.loc[offers["confirmed"]]
+    active = confirmed.loc[confirmed["is_promo"].eq(True).fillna(False)]
     with overview:
         metric_cards("overview",
                 ["Товаров", "Поставщиков", "Активных акций", "Последнее наблюдение"],
                 [len(items), items["supplier"].nunique(), len(active), last.strftime("%d.%m.%Y")])
-        show_current_prices(items, current.loc[fresh], mapping)
-        if (~fresh).any():
-            st.warning("Устаревшие или будущие наблюдения исключены из актуальных цен. Подробности — в «Состоянии данных».")
+        show_current_prices(items, offers, mapping)
+        if offers["offer_status"].eq("⚠ Не подтверждена").any():
+            st.caption("⚠ Последняя известная цена. Исключена из сравнения и действующих акций.")
     with history:
         left, middle, right = st.columns([1, 2, 1])
         supplier = left.selectbox("Поставщик", sorted(data["supplier"].unique()),
@@ -647,7 +703,7 @@ def main():
             with slot:
                 show_price_table(table_prices(page))
     with comparison:
-        show_comparison(data, today, mapping)
+        show_comparison(data, today, mapping, confirmed)
     with promos:
         promo_kpis = st.container()
         st.subheader("Действующие промоакции")
@@ -659,13 +715,13 @@ def main():
             page = page_rows(filtered_active, 15, "promo_active_page")
             with slot:
                 show_price_table(table_prices(page), overview=True, promotions=True)
-        unknown = (current["is_promo"].isna() | ~fresh).sum()
+        unknown = (offers["is_promo"].isna() | ~offers["confirmed"]).sum()
         if unknown:
             st.caption(f"Статус акции неизвестен у {unknown} товаров.")
         st.divider()
-        show_promo_history(data, current, today, mapping, promo_kpis)
+        show_promo_history(data, active, today, mapping, promo_kpis)
     with status:
-        diagnostics_ok = show_diagnostics(current, today, catalog, mapping, data)
+        diagnostics_ok = show_diagnostics(current, today, catalog, mapping, data, attempts) and not attempts.empty
         show_daily_changes(data, mapping, today)
         age = (today - last.date()).days
         if age > 1:

@@ -225,6 +225,18 @@ class CollectorDiagnosticTests(unittest.TestCase):
     def test_working_card(self):
         self.assertEqual(monitor.collect_fora(self.page(), self.product)["price"], "79.90")
 
+    def test_fora_discount_equal_to_sku(self):
+        details = ("Гранат, кг\nЄ в наявності\nАртикул:\n24\nкг\n169,90 грн\n-24%\n"
+                   "129\n90 грн\nВ кошик\nВ наявності 0 кг\nВ обрані")
+        product = dict(sku="24", product="Гранат, кг", url="https://fora.ua/product/granat-24")
+        page = self.page(title="Гранат, кг", details=details)
+        self.assertEqual(monitor.collect_fora(page, product),
+                         dict(price="129.90", regular_price="169.90", discount_pct="23.54", is_promo="true"))
+        for bad in (details + "\n24", details + "\nАртикул:\n52", details.replace("\n24\n", "\n42\n"),
+                    details.replace("-24%", "-24%\n-24%"), details.replace("\nкг\n", "\nшт\n")):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                monitor.parse_product_prices(bad, "24", "кг")
+
     def test_confirmed_soft_404(self):
         for title in ["404 - Сторінку не знайдено - Фора", "404 – інтернет-магазин Фора"]:
             page = self.page(title, ["4", "4"], 0)
