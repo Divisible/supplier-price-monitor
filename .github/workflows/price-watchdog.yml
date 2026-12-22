@@ -1,6 +1,12 @@
 name: SPM collection watchdog
-run-name: "SPM check | ${{ inputs.period }}"
+run-name: "SPM check | ${{ inputs.period || github.event.schedule }}"
 on:
+  # Second checks only. The existing external dispatch remains independent.
+  schedule:
+    - cron: '15 10 * * *'
+      timezone: Europe/Kyiv
+    - cron: '45 17 * * *'
+      timezone: Europe/Kyiv
   workflow_dispatch:
     inputs:
       period:
@@ -31,5 +37,6 @@ jobs:
       - name: Check actual collection and request one reserve if absent
         env:
           REQUESTED_PERIOD: ${{ inputs.period }}
+          CHECK_SCHEDULE: ${{ github.event.schedule }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python scheduler_guard.py check

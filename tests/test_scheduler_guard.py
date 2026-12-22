@@ -55,7 +55,27 @@ class FakeGitHub:
 
 
 class GuardTests(unittest.TestCase):
+    def test_control_checks_use_explicit_kyiv_slot_and_do_not_duplicate(self):
+        for cron, period, early, due in (("15 10 * * *", "morning", "10:14", "10:15"),
+                                         ("45 17 * * *", "evening", "17:44", "17:45")):
+            api = FakeGitHub()
+            def control(now):
+                return guard.check(api, "", stamp(due), now, "11-1", cron)
+            self.assertTrue(control(stamp(early)).startswith("skipped"))
+            self.assertTrue(control(stamp(due) + timedelta(days=1)).startswith("skipped"))
+            self.assertTrue(control(stamp("23:40")).startswith("skipped"))
+            self.assertEqual(control(stamp(due)), "reserve requested")
+            self.assertEqual(api.dispatches[0]["inputs"]["period"], period)
+            self.assertEqual(control(stamp(due)), "reserve already requested")
+            api.claim("completed", DAY, period, "main")
+            self.assertEqual(control(stamp(due)), "completed")
+            self.assertEqual(len(api.dispatches), 1)
+        with self.assertRaises(guard.GitHubError):
+            guard.check(self.api, "", stamp(), stamp(), "11-1", "not-a-schedule")
+
+
     def setUp(self):
+        self.sleep = self.enterContext(patch.object(guard, "sleep"))
         self.env = patch.dict(guard.os.environ, ENV)
         self.env.start()
         self.addCleanup(self.env.stop)
@@ -216,6 +236,7 @@ class ListingTests(unittest.TestCase):
     path = "actions/workflows/price-report.yml/runs"
 
     def setUp(self):
+        self.sleep = self.enterContext(patch.object(guard, "sleep"))
         self.env = patch.dict(guard.os.environ, ENV)
         self.env.start()
         self.addCleanup(self.env.stop)
@@ -256,7 +277,7 @@ class ListingTests(unittest.TestCase):
                  {"total_count": 0, "workflow_runs": [{"id": 1}]},
                  {"total_count": 2, "workflow_runs": [{"id": 1}]}]
         for data in cases:
-            with self.subTest(data=data), patch.object(guard, "urlopen", return_value=self.response(data)) as request:
+            with self.subTest(data=data), patch.object(guard, "urlopen", side_effect=lambda *a, **kw: self.response(data)) as request:
                 with self.assertRaises(guard.GitHubError) as caught:
                     self.listing()
                 message = str(caught.exception)
@@ -264,13 +285,15 @@ class ListingTests(unittest.TestCase):
                 self.assertIn("per_page=100&page=1", message)
                 self.assertIn("status=queued", message)
                 self.assertNotIn(ENV["GITHUB_TOKEN"], message)
-                request.assert_called_once()  # No guessed next page or blind retry.
+                expected = 3 if "terminal total_count mismatch" in message else 1
+                self.assertEqual(request.call_count, expected)
 
     def test_changed_count_duplicate_and_empty_second_page(self):
         for second in (dict(total_count=3, workflow_runs=[{"id": 2}]),
                        dict(total_count=2, workflow_runs=[{"id": 1}]),
                        dict(total_count=2, workflow_runs=[])):
-            pages = [self.response(dict(total_count=2, workflow_runs=[{"id": 1}]), 2), self.response(second)]
+            pages = [page for _ in range(3) for page in
+                     (self.response(dict(total_count=2, workflow_runs=[{"id": 1}]), 2), self.response(second))]
             with self.subTest(second=second), patch.object(guard, "urlopen", side_effect=pages):
                 with self.assertRaises(guard.GitHubError) as caught:
                     self.listing()
@@ -290,7 +313,7 @@ class ListingTests(unittest.TestCase):
                 self.listing()
             self.assertNotIn("test-secret", str(caught.exception))
 
-    def test_api_errors_and_invalid_json_are_safe_and_not_retried(self):
+    def test_api_errors_are_safe_and_only_timeouts_are_retried(self):
         for error in (HTTPError("secret-url", 403, "test-secret", {}, None), TimeoutError("test-secret")):
             with self.subTest(error=type(error)), patch.object(guard, "urlopen", side_effect=error) as request:
                 with self.assertRaises(guard.GitHubError) as caught:
@@ -300,10 +323,48 @@ class ListingTests(unittest.TestCase):
                 self.assertNotIn("secret-url", str(caught.exception))
                 if isinstance(error, HTTPError):
                     self.assertIn("HTTP 403", str(caught.exception))
-                request.assert_called_once()
+                self.assertEqual(request.call_count, 1 if isinstance(error, HTTPError) else 3)
         with patch.object(guard, "urlopen", return_value=io.BytesIO(b'not JSON test-secret')):
             with self.assertRaisesRegex(guard.GitHubError, "invalid JSON"):
                 self.listing()
+
+    def test_transient_count_mismatch_restarts_list_and_finds_active_run(self):
+        pages = [self.response(dict(total_count=2, workflow_runs=[{"id": 1}]), 2),
+                 self.response(dict(total_count=2, workflow_runs=[])),
+                 self.response(dict(total_count=1, workflow_runs=[{"id": 3}]))]
+        with patch.object(guard, "urlopen", side_effect=pages) as request:
+            self.assertEqual(self.listing(), [{"id": 3}])
+            self.assertEqual([parse_qs(urlsplit(c.args[0].full_url).query)["page"][0]
+                              for c in request.call_args_list], ["1", "2", "1"])
+
+    def test_retry_only_get_and_never_repeat_dispatch(self):
+        api = guard.GitHub()
+        failure = HTTPError("url", 500, "test-secret", {}, None)
+        with patch.object(guard, "urlopen", side_effect=[failure, TimeoutError(), self.response({"id": 7})]) as read:
+            self.assertEqual(api.request("actions/runs/7"), {"id": 7})
+            self.assertEqual(read.call_count, 3)
+        with patch.object(guard, "urlopen", side_effect=failure) as post:
+            with self.assertRaisesRegex(guard.GitHubError, "HTTP 500"):
+                api.request("actions/workflows/price-report.yml/dispatches", "POST", {})
+            post.assert_called_once()
+
+    def test_watchdog_recovers_from_in_progress_mismatch_and_http_500(self):
+        api = FakeGitHub()
+        api.listing = guard.GitHub().listing
+        attempts = []
+        def respond(request, **kwargs):
+            if "status=in_progress" in request.full_url:
+                attempts.append(request)
+                if len(attempts) == 1:
+                    return self.response(dict(total_count=1, workflow_runs=[]))
+                if len(attempts) == 2:
+                    raise HTTPError("url", 500, "secret", {}, None)
+            return self.response(dict(total_count=0, workflow_runs=[]))
+        with patch.object(guard, "urlopen", side_effect=respond):
+            self.assertEqual(guard.check(api, "evening", stamp("17:20"), stamp("17:20"), "10-1"),
+                             "reserve requested")
+            self.assertEqual(len(api.dispatches), 1)
+            self.assertEqual(len(attempts), 4)  # Three attempts, then the post-claim check.
 
     def test_check_dispatches_only_after_complete_absence_evidence(self):
         for scenario in ("missing", "active", "completed", "incomplete", "api_error"):

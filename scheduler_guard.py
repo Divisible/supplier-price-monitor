@@ -5,6 +5,7 @@ import os
 import re
 from datetime import datetime, timedelta, time
 from pathlib import Path
+from time import sleep
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit, parse_qs
 from urllib.request import Request, urlopen
@@ -19,8 +20,27 @@ class GitHubError(RuntimeError):
     pass
 
 
+class TransientReadError(GitHubError):
+    """A read can be restarted without repeating a write."""
+
+
+def retry_read(read):
+    for delay in (2, 5):
+        try:
+            return read()
+        except TransientReadError:
+            sleep(delay)
+    return read()
+
+
 class GitHub:
     def request(self, path, method="GET", body=None, missing=False, conflict=False, pagination=False):
+        # Paginated reads retry the entire list, never an isolated page.
+        if method == "GET" and not pagination:
+            return retry_read(lambda: self._request(path, method, body, missing, conflict, pagination))
+        return self._request(path, method, body, missing, conflict, pagination)
+
+    def _request(self, path, method, body, missing, conflict, pagination):
         url = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{path}"
         headers = {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
                    "Accept": "application/vnd.github+json", "Content-Type": "application/json",
@@ -37,11 +57,20 @@ class GitHub:
                 return None
             if conflict and exc.code == 422:
                 return None  # Existing ref OR validation failure: neither authorizes dispatch.
+            if method == "GET" and exc.code in (408, 500, 502, 503, 504):
+                raise TransientReadError(f"GitHub API HTTP {exc.code}") from None
             raise GitHubError(f"GitHub API HTTP {exc.code}; no automatic retry") from None
+        except OSError:
+            if method == "GET":
+                raise TransientReadError("GitHub API read unavailable") from None
+            raise GitHubError("GitHub API write uncertain; no automatic retry") from None
         except Exception:
             raise GitHubError("GitHub API unavailable or invalid response; no automatic retry") from None
 
     def listing(self, path, field, **params):
+        return retry_read(lambda: self._listing(path, field, **params))
+
+    def _listing(self, path, field, **params):
         rows = []
         seen = set()
         expected = None
@@ -51,11 +80,13 @@ class GitHub:
             safe = {k: v for k, v in query.items() if k in ("branch", "status", "created", "filter", "per_page", "page")}
             context = f"endpoint={path.split('?')[0]} params={urlencode(safe)}"
 
-            def fail(reason):
-                raise GitHubError(f"GitHub pagination: {context}; {reason}") from None
+            def fail(reason, error=GitHubError):
+                raise error(f"GitHub pagination: {context}; {reason}") from None
 
             try:
                 data, link = self.request(path + "?" + urlencode(query), pagination=True)
+            except TransientReadError as exc:
+                fail(str(exc), TransientReadError)
             except GitHubError as exc:
                 code = re.search(r"HTTP \d{3}", str(exc))
                 fail(code[0] if code else "API unavailable or invalid JSON; no automatic retry")
@@ -67,7 +98,7 @@ class GitHub:
             if total >= 1000:
                 fail("total_count reaches API safety limit (1000)")
             if expected is not None and total != expected:
-                fail(f"total_count changed: expected={expected} observed={total}")
+                fail(f"total_count changed: expected={expected} observed={total}", TransientReadError)
             expected = total
             batch = data[field]
             if len(batch) > 100:
@@ -91,7 +122,7 @@ class GitHub:
                 fail("invalid next page")
             if not next_pages:
                 if len(rows) != total:
-                    fail(f"terminal total_count mismatch: expected={total} received={len(rows)}")
+                    fail(f"terminal total_count mismatch: expected={total} received={len(rows)}", TransientReadError)
                 return rows
             if not batch or len(rows) >= total:
                 fail(f"next page contradicts response: expected={total} received={len(rows)}")
@@ -208,10 +239,16 @@ def may_collect(api, day, period, reserve_request):
     return True
 
 
-def check(api, period, created, now, request_id):
+def check(api, period, created, now, request_id, schedule=""):
+    if schedule:
+        controls = {"15 10 * * *": ("morning", time(10, 15)), "45 17 * * *": ("evening", time(17, 45))}
+        if schedule not in controls or period:
+            raise GitHubError("Invalid watchdog schedule")
+        period, threshold = controls[schedule]
+    else:
+        threshold = time(9, 50) if period == "morning" else time(17, 20)
     day = created.astimezone(KYIV).date().isoformat()
     _, allowed = run_slot("", created, now, period, day)
-    threshold = time(9, 50) if period == "morning" else time(17, 20)
     if not allowed or now.astimezone(KYIV).time() < threshold:
         return "skipped: outside check window"
     if completed(api, day, period):
@@ -248,7 +285,8 @@ def main():
     else:
         run = api.request(f"actions/runs/{os.environ['GITHUB_RUN_ID']}")
         created = datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
-        result = check(api, os.environ["REQUESTED_PERIOD"], created, datetime.now(KYIV), request_id)
+        result = check(api, os.environ.get("REQUESTED_PERIOD"), created, datetime.now(KYIV), request_id,
+                       os.environ.get("CHECK_SCHEDULE", ""))
     print(result)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
