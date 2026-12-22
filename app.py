@@ -326,6 +326,74 @@ def current_offers(catalog, current, attempts, today):
     return rows
 
 
+def market_table(mapping, confirmed):
+    """Price and promo matrices share the product ID index, even for missing quotes."""
+    comparable = mapping.loc[mapping["match_type"].isin(["exact", "equivalent"])]
+    quotes = comparable.merge(confirmed[[*KEY, "price", "is_promo"]], how="left",
+                              on=KEY, validate="one_to_one")
+    prices = quotes.pivot(index="product_id", columns="supplier", values="price")
+    promos = quotes.pivot(index="product_id", columns="supplier", values="is_promo")
+    low = prices.min(axis=1).where(prices.count(axis=1) >= 2)
+    table = prices.copy()
+    table.insert(0, "canonical_name", quotes.groupby("product_id")["canonical_name"].first())
+    table["spread_pct"] = 100 * (prices.max(axis=1) - low) / low
+    return table, prices.eq(low, axis=0).fillna(False), promos.eq(True).fillna(False)
+
+
+def style_market(page, minima, promos):
+    # Decorate the rendered cells only. The underlying prices stay numeric for sorting.
+    style = page.style.format({"spread_pct": lambda v: metric_amount(v, "%")}, na_rep="—")
+    style.set_properties(subset=["canonical_name"], color="#172B4D")
+    for supplier in minima.columns:
+        best = minima.loc[page.index, supplier]
+        promo = promos.loc[page.index, supplier]
+        for is_best in (False, True):
+            for on_sale in (False, True):
+                mask = best.eq(is_best) & promo.eq(on_sale)
+                if not mask.any():
+                    continue
+                cells = (page.index[mask], [supplier])
+                prefix = "✓ " if is_best else ""
+                suffix = " · акция" if on_sale else ""
+                style.format(lambda v, p=prefix, s=suffix: p + metric_amount(v, "₴") + s,
+                             subset=cells, na_rep="—")
+                if is_best:
+                    style.set_properties(subset=cells, color="#166534", **{"background-color": "#DCFCE7"})
+    return style
+
+
+def show_market(mapping, confirmed):
+    table, minima, promos = market_table(mapping, confirmed)
+    if table.empty:
+        st.info("Нет сопоставимых товарных групп.")
+        return
+    left, right = st.columns([1, 2], vertical_alignment="center")
+    options = ["Сначала больший разброс", "Сначала меньший разброс", "По товару"]
+    order = left.selectbox("Сортировка рынка", options, index=st.session_state.get("market_sort", 0),
+                           label_visibility="collapsed", key="market_order", required=True,
+                           on_change=st.session_state.update, args=({"market_page": 1},))
+    st.session_state.market_sort = options.index(order)
+    table = table.sort_values("canonical_name", kind="stable")
+    if order != "По товару":
+        table = table.sort_values("spread_pct", ascending=order == "Сначала меньший разброс", kind="stable")
+    with right:
+        page = page_rows(table, 15, "market_page")
+    st.caption("✓ Минимум при наличии двух и более цен. Отметьте строку слева, чтобы открыть историю товара.")
+    key = f"market_rows_{st.session_state.market_page}_{st.session_state.market_sort}"
+
+    def select_product():
+        selected = st.session_state[key]["selection"]["rows"]
+        if selected:
+            st.session_state.update(compare_product=page.index[selected[0]], compare_page=1, market_open=False)
+
+    config = {name: st.column_config.NumberColumn(name) for name in minima.columns}
+    config.update(canonical_name=st.column_config.TextColumn("Главный товар", pinned=True),
+                  spread_pct=st.column_config.NumberColumn("Разница, %", help="(Максимум − минимум) / минимум × 100"))
+    st.dataframe(style_market(page, minima, promos), column_config=config, hide_index=True,
+                 width="stretch", height="content", placeholder="—", key=key,
+                 on_select=select_product, selection_mode="single-row")
+
+
 def show_comparison(data, today, mapping, confirmed):
     if mapping is None:
         st.info("Сравнение недоступно без справочника товаров.")
@@ -333,10 +401,13 @@ def show_comparison(data, today, mapping, confirmed):
     names = mapping.set_index("product_id")["canonical_name"].to_dict()
     kpis = st.container()
     left, right = st.columns([2, 1])
-    product_id = left.selectbox("Главный товар", list(names), format_func=names.get,
+    product_id = left.selectbox("Главный товар", list(names), format_func=names.get, key="compare_product",
                                 on_change=st.session_state.update, args=({"compare_page": 1},), required=True)
     period = right.selectbox("Период сравнения", ["7 дней", "30 дней", "90 дней", "Весь период"], index=1,
                              on_change=st.session_state.update, args=({"compare_page": 1},), required=True)
+    with st.expander("Обзор рынка · сопоставимые товары", key="market_open", on_change="rerun") as market:
+        if market.open:
+            show_market(mapping, confirmed)
     group = mapping.loc[mapping["product_id"].eq(product_id) & mapping["match_type"].ne("unmatched")]
     if group.empty:
         st.info("Для этого товара нет сопоставимых позиций.")
@@ -344,12 +415,14 @@ def show_comparison(data, today, mapping, confirmed):
     rows = data.merge(group, on=KEY, validate="many_to_one").sort_values(["supplier", "date"])
     rows = rows[rows["date"].dt.date <= today]
     latest = group.merge(confirmed[[*KEY, "price"]], on=KEY, how="left", validate="one_to_one")
-    prices = latest["price"].dropna()
+    prices = latest.set_index("supplier")["price"].dropna().sort_index()
     if len(prices) >= 2:
         low, high = prices.min(), prices.max()
         spread = high - low
         with kpis:
-            metric_cards("compare", ["Минимум у поставщиков", "Максимум у поставщиков", "Разница, грн", "Разница, %"],
+            cheapest = ", ".join(prices.index[prices.eq(low)])
+            highest = ", ".join(prices.index[prices.eq(high)])
+            metric_cards("compare", [f"Минимум · {cheapest}", f"Максимум · {highest}", "Разница, грн", "Разница, %"],
                          [metric_amount(low, "₴"), metric_amount(high, "₴"),
                           metric_amount(spread, "₴"), metric_amount(100 * spread / low, "%")])
     elif len(prices) == 1:
@@ -675,9 +748,11 @@ def main():
     confirmed = offers.loc[offers["confirmed"]]
     active = confirmed.loc[confirmed["is_promo"].eq(True).fillna(False)]
     with overview:
+        checked = offers["attempt_at"].max()
         metric_cards("overview",
-                ["Товаров", "Поставщиков", "Активных акций", "Последнее наблюдение"],
-                [len(items), items["supplier"].nunique(), len(active), last.strftime("%d.%m.%Y")])
+                ["Подтверждено цен", "Поставщиков", "Активных акций", "Последняя проверка · Киев"],
+                [f"{len(confirmed)} / {len(items)}", items["supplier"].nunique(), len(active),
+                 checked.strftime("%d.%m · %H:%M") if pd.notna(checked) else "—"])
         show_current_prices(items, offers, mapping)
         if offers["offer_status"].eq("⚠ Не подтверждена").any():
             st.caption("⚠ Последняя известная цена. Исключена из сравнения и действующих акций.")
